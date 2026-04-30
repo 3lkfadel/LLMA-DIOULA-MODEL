@@ -1,0 +1,89 @@
+{
+  "grammaire": [
+    {
+      "regle": "Phrase relative",
+      "structure": "Nom + min + Proposition",
+      "exemple_dioula": "Den min na",
+      "exemple_français": "L’enfant qui est venu",
+      "notes": "‘min’ introduit une relative"
+    },
+    {
+      "regle": "Conditionnel",
+      "structure": "Ni + proposition + proposition",
+      "exemple_dioula": "Ni i na, ne di i ma",
+      "exemple_français": "Si tu viens, je te donne",
+      "notes": "‘ni’ signifie ‘si’"
+    },
+    {
+      "regle": "But / intention",
+      "structure": "Sujet + taa + ka + Verbe",
+      "exemple_dioula": "Ne taa ka kalan",
+      "exemple_français": "Je vais étudier",
+      "notes": "‘ka’ introduit l’objectif"
+    },
+    {
+      "regle": "Obligation",
+      "structure": "Sujet + kan + Verbe",
+      "exemple_dioula": "I kan taa",
+      "exemple_français": "Tu dois partir",
+      "notes": "‘kan’ exprime la nécessité"
+    }
+  ],
+  "vocabulaire": [
+    {"français":"marché","dioula":"suugu","phonétique":"suu-gou","ton":"bas","exemple_phrase":"Ne taa suugu"},
+    {"français":"poisson","dioula":"jɛgɛ","phonétique":"djɛ-gɛ","ton":"bas","exemple_phrase":"Ne jɛgɛ san"},
+    {"français":"viande","dioula":"sogo","phonétique":"so-go","ton":"bas","exemple_phrase":"Ne sogo dumu"},
+    {"français":"pain","dioula":"buru","phonétique":"bou-rou","ton":"bas","exemple_phrase":"Ne buru dumu"},
+    {"français":"lait","dioula":"nɔgɔ","phonétique":"nɔ-gɔ","ton":"bas","exemple_phrase":"Ne nɔgɔ min","à_vérifier":true},
+
+    {"français":"jambe","dioula":"sen","phonétique":"sèn","ton":"bas","exemple_phrase":"Sen bɛ ne la"},
+    {"français":"œil","dioula":"nya","phonétique":"nya","ton":"bas","exemple_phrase":"Nya bɛ ne la"},
+    {"français":"bouche","dioula":"da","phonétique":"da","ton":"bas","exemple_phrase":"Da","à_vérifier":true},
+
+    {"français":"parler","dioula":"fɔ","phonétique":"fɔ","ton":"haut","exemple_phrase":"A bɛ fɔ"},
+    {"français":"écouter","dioula":"mɛn","phonétique":"mɛn","ton":"bas","exemple_phrase":"I mɛn"},
+    {"français":"écrire","dioula":"sɛbɛn","phonétique":"sɛ-bɛn","ton":"bas","exemple_phrase":"Ne sɛbɛn","à_vérifier":true},
+    {"français":"lire","dioula":"kalan","phonétique":"ka-lan","ton":"bas","exemple_phrase":"Ne kalan"},
+    {"français":"courir","dioula":"bɔ","phonétique":"bɔ","ton":"haut","exemple_phrase":"A bɔ","à_vérifier":true},
+    {"français":"dormir","dioula":"sunɔ","phonétique":"sou-nɔ","ton":"bas","exemple_phrase":"Ne sunɔ"},
+    {"français":"travailler","dioula":"baara kɛ","phonétique":"baa-ra kɛ","ton":"bas","exemple_phrase":"Ne bɛ baara kɛ"},
+
+    {"français":"beau","dioula":"cɛɲɛ","phonétique":"tchɛ-nyɛ","ton":"bas","exemple_phrase":"A cɛɲɛ","à_vérifier":true},
+    {"français":"laid","dioula":"juguman","phonétique":"jou-gou-man","ton":"bas","exemple_phrase":"A juguman","à_vérifier":true},
+    {"français":"bon","dioula":"di","phonétique":"di","ton":"haut","exemple_phrase":"A di"},
+    {"français":"mauvais","dioula":"jugu","phonétique":"jou-gou","ton":"bas","exemple_phrase":"A jugu"},
+
+    {"français":"six","dioula":"worɔ","phonétique":"wo-rɔ","ton":"bas","exemple_phrase":"worɔ"},
+    {"français":"sept","dioula":"wolonfila","phonétique":"wo-lon-fi-la","ton":"bas","exemple_phrase":"wolonfila"},
+    {"français":"huit","dioula":"segin","phonétique":"se-gin","ton":"bas","exemple_phrase":"segin","à_vérifier":true},
+    {"français":"neuf","dioula":"kɔnɔntɔn","phonétique":"kɔ-nɔn-tɔn","ton":"bas","exemple_phrase":"kɔnɔntɔn"},
+    {"français":"dix","dioula":"tan","phonétique":"tan","ton":"haut","exemple_phrase":"tan"}
+  ],
+  "paires_entrainement": [
+    {"instruction":"Traduis en dioula : Je vais travailler","input":"","output":"Ne bɛ baara kɛ"},
+    {"instruction":"Traduis en dioula : Il parle bien","input":"","output":"A bɛ fɔ di"},
+    {"instruction":"Traduis en dioula : Écoute-moi","input":"","output":"Mɛn ne","à_vérifier":true},
+    {"instruction":"Traduis en dioula : Nous allons au marché","input":"","output":"An bɛ suugu taa"},
+    {"instruction":"Traduis en dioula : Je veux dormir","input":"","output":"Ne bɛ sunɔ fɛ","à_vérifier":true},
+    {"instruction":"Traduis en dioula : Tu dois étudier","input":"","output":"I kan kalan"},
+    {"instruction":"Traduis en dioula : Si tu viens, je suis content","input":"","output":"Ni i na, ne di"},
+    {"instruction":"Traduis en dioula : L’enfant mange","input":"","output":"Den dumu"},
+    {"instruction":"Traduis en dioula : Où est l’eau ?","input":"","output":"Ji min bɛ ?"},
+    {"instruction":"Traduis en dioula : Je ne veux pas","input":"","output":"Ne tɛ fɛ"}
+  ],
+  "phonologie": {
+    "tons": {
+      "haut":"accent aigu ou contexte",
+      "bas":"non marqué",
+      "importance":"différencie les mots (ex: fɔ vs fo)"
+    },
+    "nasalisation": {
+      "description":"présence de voyelles nasales",
+      "exemple":"nɔgɔ"
+    },
+    "rythme": {
+      "description":"langue syllabique régulière",
+      "impact":"chaque syllabe est prononcée clairement"
+    }
+  }
+}

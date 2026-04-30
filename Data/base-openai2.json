@@ -1,0 +1,125 @@
+{
+  "grammaire": [
+    {
+      "regle": "Phrase affirmative",
+      "structure": "Sujet + Objet + Verbe",
+      "exemple_dioula": "Ne dô dumu",
+      "exemple_français": "Je mange du riz",
+      "notes": "Le verbe se place en fin de phrase"
+    },
+    {
+      "regle": "Phrase négative",
+      "structure": "Sujet + Objet + tɛ + Verbe",
+      "exemple_dioula": "Ne dô tɛ dumu",
+      "exemple_français": "Je ne mange pas de riz",
+      "notes": "Le marqueur 'tɛ' exprime la négation"
+    },
+    {
+      "regle": "Phrase interrogative",
+      "structure": "Phrase + wa ?",
+      "exemple_dioula": "I ka kènè wa ?",
+      "exemple_français": "Est-ce que tu vas bien ?",
+      "notes": "Le marqueur 'wa' indique une question"
+    },
+    {
+      "regle": "Temps présent",
+      "structure": "Sujet + Objet + Verbe",
+      "exemple_dioula": "A buku kalan",
+      "exemple_français": "Il lit un livre",
+      "notes": "Pas de marque spécifique du présent"
+    },
+    {
+      "regle": "Temps passé",
+      "structure": "Sujet + ye + Objet + Verbe",
+      "exemple_dioula": "Ne ye dô dumu",
+      "exemple_français": "J’ai mangé du riz",
+      "notes": "‘ye’ marque l’accompli"
+    },
+    {
+      "regle": "Temps futur",
+      "structure": "Sujet + bɛ + Verbe",
+      "exemple_dioula": "Ne bɛ taa",
+      "exemple_français": "Je vais partir",
+      "notes": "‘bɛ’ indique une action future ou en cours"
+    },
+    {
+      "regle": "Accords",
+      "structure": "Invariable",
+      "exemple_dioula": "Den (enfant/enfants)",
+      "exemple_français": "enfant / enfants",
+      "notes": "Pas de genre ni pluriel marqué systématiquement"
+    },
+    {
+      "regle": "Tons",
+      "structure": "haut / bas",
+      "exemple_dioula": "ba (mère) vs bá (grand)",
+      "exemple_français": "variation de sens",
+      "notes": "Le ton change le sens"
+    }
+  ],
+  "vocabulaire": [
+    {"français":"bonjour","dioula":"i ni ce","phonétique":"i ni tché","ton":"bas-haut","exemple_phrase":"I ni ce","à_vérifier":false},
+    {"français":"merci","dioula":"i ni che","phonétique":"i ni tché","ton":"bas","exemple_phrase":"I ni che","à_vérifier":false},
+    {"français":"oui","dioula":"awo","phonétique":"a-wo","ton":"bas","exemple_phrase":"Awo","à_vérifier":false},
+    {"français":"non","dioula":"ayi","phonétique":"a-yi","ton":"bas","exemple_phrase":"Ayi","à_vérifier":false},
+    {"français":"manger","dioula":"dumu","phonétique":"dou-mou","ton":"bas","exemple_phrase":"Ne dô dumu","à_vérifier":false},
+    {"français":"boire","dioula":"min","phonétique":"mine","ton":"haut","exemple_phrase":"Ne ji min","à_vérifier":false},
+    {"français":"aller","dioula":"taa","phonétique":"ta","ton":"haut","exemple_phrase":"Ne taa","à_vérifier":false},
+    {"français":"venir","dioula":"na","phonétique":"na","ton":"bas","exemple_phrase":"A na","à_vérifier":false},
+    {"français":"voir","dioula":"ye","phonétique":"yé","ton":"haut","exemple_phrase":"Ne i ye","à_vérifier":false},
+    {"français":"aimer","dioula":"kanu","phonétique":"ka-nou","ton":"bas","exemple_phrase":"Ne i kanu","à_vérifier":false},
+
+    {"français":"un","dioula":"kelen","phonétique":"ké-len","ton":"haut","exemple_phrase":"kelen","à_vérifier":false},
+    {"français":"deux","dioula":"fila","phonétique":"fi-la","ton":"bas","exemple_phrase":"fila","à_vérifier":false},
+    {"français":"trois","dioula":"saba","phonétique":"sa-ba","ton":"bas","exemple_phrase":"saba","à_vérifier":false},
+    {"français":"quatre","dioula":"naani","phonétique":"naa-ni","ton":"bas","exemple_phrase":"naani","à_vérifier":false},
+    {"français":"cinq","dioula":"duuru","phonétique":"dou-rou","ton":"bas","exemple_phrase":"duuru","à_vérifier":false},
+
+    {"français":"rouge","dioula":"wula","phonétique":"wou-la","ton":"bas","exemple_phrase":"fini wula","à_vérifier":true},
+    {"français":"noir","dioula":"fin","phonétique":"fine","ton":"haut","exemple_phrase":"fini fin","à_vérifier":false},
+    {"français":"blanc","dioula":"jɛ","phonétique":"djɛ","ton":"haut","exemple_phrase":"fini jɛ","à_vérifier":true},
+
+    {"français":"père","dioula":"fa","phonétique":"fa","ton":"haut","exemple_phrase":"Ne fa","à_vérifier":false},
+    {"français":"mère","dioula":"ba","phonétique":"ba","ton":"bas","exemple_phrase":"Ne ba","à_vérifier":false},
+    {"français":"enfant","dioula":"den","phonétique":"dèn","ton":"bas","exemple_phrase":"den","à_vérifier":false},
+
+    {"français":"main","dioula":"bolo","phonétique":"bo-lo","ton":"bas","exemple_phrase":"bolo","à_vérifier":false},
+    {"français":"tête","dioula":"kun","phonétique":"koun","ton":"haut","exemple_phrase":"kun","à_vérifier":false},
+
+    {"français":"acheter","dioula":"san","phonétique":"san","ton":"haut","exemple_phrase":"Ne san","à_vérifier":false},
+    {"français":"vendre","dioula":"feere","phonétique":"fé-ré","ton":"haut","exemple_phrase":"A feere","à_vérifier":true},
+
+    {"français":"grand","dioula":"ba","phonétique":"ba","ton":"haut","exemple_phrase":"so ba","à_vérifier":false},
+    {"français":"petit","dioula":"den","phonétique":"dèn","ton":"bas","exemple_phrase":"so den","à_vérifier":true}
+  ],
+  "paires_entrainement": [
+    {"instruction":"Traduis en dioula : Bonjour","input":"","output":"I ni ce"},
+    {"instruction":"Traduis en dioula : Comment ça va ?","input":"","output":"I ka kènè wa ?"},
+    {"instruction":"Traduis en dioula : Je vais bien","input":"","output":"N ka kènè"},
+    {"instruction":"Traduis en dioula : Merci beaucoup","input":"","output":"I ni che kosɛbɛ"},
+    {"instruction":"Traduis en dioula : Où est le marché ?","input":"","output":"Marche min bɛ ?","à_vérifier":true},
+    {"instruction":"Traduis en dioula : Je veux acheter du riz","input":"","output":"Ne bɛ dô san"},
+    {"instruction":"Traduis en dioula : Je suis malade","input":"","output":"Ne kɛnɛ tɛ","à_vérifier":true},
+    {"instruction":"Traduis en dioula : Viens ici","input":"","output":"Na yan"},
+    {"instruction":"Traduis en dioula : Va à l’école","input":"","output":"Taa kalan so","à_vérifier":true},
+    {"instruction":"Traduis en dioula : Je suis content","input":"","output":"Ne di","à_vérifier":true}
+  ],
+  "phonologie": {
+    "tons": {
+      "description": "Deux tons principaux : haut et bas",
+      "impact": "Le ton change le sens des mots"
+    },
+    "sons_specifiques": [
+      {"lettre":"ɛ","description":"voyelle ouverte comme 'è'"},
+      {"lettre":"ɔ","description":"voyelle ouverte comme 'o' grave"},
+      {"lettre":"ŋ","description":"son nasal comme 'ng'"}
+    ],
+    "prononciation": {
+      "a":"a comme 'papa'",
+      "e":"é ou è selon ton",
+      "i":"i comme 'si'",
+      "o":"o fermé ou ouvert",
+      "u":"ou comme 'sou'"
+    }
+  }
+}

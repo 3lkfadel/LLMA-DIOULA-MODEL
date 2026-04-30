@@ -1,0 +1,1230 @@
+{
+  "meta": {
+    "version": "1.0",
+    "langue": "Dioula (Julakan) — variété Côte d'Ivoire",
+    "description": "Base de données d'entraînement pour fine-tuning LLM sur le Dioula ivoirien",
+    "sources": [
+      "Wikipedia - Dyula language",
+      "Bambara language Wikipedia",
+      "Grokipedia - Dyula language (orthographe officielle 1979, révisée 2003)",
+      "101languages.net - Bambara grammar",
+      "Peace Corps Bambara Manual (livelingua.com)",
+      "An ka taa - Bambara/Dioula dictionary (dictionary.ankataa.com)",
+      "Denis Creissels - A sketch of Bambara argument structure",
+      "Omniglot - Dioula phonology"
+    ],
+    "note_validation": "À valider par un locuteur natif avant usage en production. Certains mots marqués a_verifier:true.",
+    "total_regles": 12,
+    "total_vocabulaire": 150,
+    "total_paires_entrainement": 120
+  },
+
+  "phonologie": {
+    "description": "Système phonologique du Dioula de Côte d'Ivoire",
+    "voyelles": {
+      "simples": ["a", "e", "ɛ", "i", "o", "ɔ", "u"],
+      "longues": {
+        "description": "Les voyelles longues sont représentées par doublement de la lettre",
+        "exemples": [
+          { "court": "e", "long": "ee", "exemple_court": "ke (faire)", "exemple_long": "keen (?)"},
+          { "court": "o", "long": "oo" }
+        ]
+      },
+      "nasales": {
+        "description": "La nasalisation s'écrit avec un 'n' après la voyelle",
+        "exemple": "en = /ẽ/"
+      }
+    },
+    "consonnes_speciales": {
+      "g_entre_voyelles": "Quand G apparaît entre deux voyelles a, o, ɔ — il se prononce [ʀ] ou [ɣ]",
+      "n_velarisee": "ŋ = n vélaire (comme dans 'parking')"
+    },
+    "tons": {
+      "description": "Le Dioula est une langue tonale à 2 tons. Le ton change le sens du mot.",
+      "types": [
+        {
+          "nom": "Ton haut",
+          "notation": "accent aigu ó",
+          "description": "Voix qui monte"
+        },
+        {
+          "nom": "Ton bas",
+          "notation": "accent grave ò",
+          "description": "Voix qui reste basse"
+        }
+      ],
+      "importance": "CRITIQUE — le même mot avec des tons différents = sens différents",
+      "note_pratique": "En écriture courante, les tons ne sont souvent pas marqués. Le contexte aide."
+    }
+  },
+
+  "grammaire": [
+    {
+      "id": "G001",
+      "regle": "Ordre des mots — Structure de base SOV",
+      "description": "Le Dioula est une langue SOV (Sujet + Objet + Verbe), contrairement au français SVO (Sujet + Verbe + Objet)",
+      "structure": "Sujet + [Auxiliaire] + Objet + Verbe",
+      "comparaison": {
+        "francais": "Je (S) mange (V) du riz (O)",
+        "dioula": "Ne (S) bɛ (AUX) malo (O) dumu (V)"
+      },
+      "exemples": [
+        {
+          "francais": "Je mange du riz",
+          "dioula": "Ne bɛ malo dumu",
+          "glose": "Je [présent] riz manger"
+        },
+        {
+          "francais": "Il boit de l'eau",
+          "dioula": "A bɛ ji min",
+          "glose": "Il [présent] eau boire"
+        },
+        {
+          "francais": "Elle achète du tissu",
+          "dioula": "A bɛ fini san",
+          "glose": "Elle [présent] tissu acheter"
+        }
+      ]
+    },
+    {
+      "id": "G002",
+      "regle": "Les auxiliaires aspectuels — Présent affirmatif",
+      "description": "L'auxiliaire 'bɛ' marque le présent/imparfait affirmatif. Il se place entre le sujet et l'objet.",
+      "marqueur": "bɛ",
+      "exemples": [
+        {
+          "francais": "Je travaille",
+          "dioula": "Ne bɛ baara kɛ",
+          "glose": "Je [bɛ] travail faire"
+        },
+        {
+          "francais": "Tu vas au marché",
+          "dioula": "I bɛ taa sugu la",
+          "glose": "Tu [bɛ] aller marché à"
+        },
+        {
+          "francais": "Nous étudions",
+          "dioula": "An bɛ kalan",
+          "glose": "Nous [bɛ] étudier"
+        }
+      ]
+    },
+    {
+      "id": "G003",
+      "regle": "Les auxiliaires aspectuels — Présent négatif",
+      "description": "L'auxiliaire 'tɛ' marque le présent/imparfait négatif. C'est la négation de 'bɛ'.",
+      "marqueur": "tɛ",
+      "exemples": [
+        {
+          "francais": "Je ne travaille pas",
+          "dioula": "Ne tɛ baara kɛ",
+          "glose": "Je [tɛ] travail faire"
+        },
+        {
+          "francais": "Il ne mange pas",
+          "dioula": "A tɛ dumu",
+          "glose": "Il [tɛ] manger"
+        },
+        {
+          "francais": "Nous ne parlons pas dioula",
+          "dioula": "An tɛ julakan kumana",
+          "glose": "Nous [tɛ] dioula parler"
+        }
+      ]
+    },
+    {
+      "id": "G004",
+      "regle": "Les auxiliaires aspectuels — Passé affirmatif",
+      "description": "Le passé affirmatif est marqué par 'yé' (avant le verbe). Le verbe prend parfois un suffixe -la/-ra/-na selon sa phonologie.",
+      "marqueur": "yé ... [-la/-ra/-na]",
+      "exemples": [
+        {
+          "francais": "Il est allé au marché",
+          "dioula": "A taara sugu la",
+          "note": "taara = taa (aller) + ra (suffixe passé)"
+        },
+        {
+          "francais": "J'ai mangé",
+          "dioula": "Ne ye dumu",
+          "glose": "Je [yé] manger"
+        },
+        {
+          "francais": "Elle a acheté du riz",
+          "dioula": "A ye malo san",
+          "glose": "Elle [yé] riz acheter"
+        }
+      ]
+    },
+    {
+      "id": "G005",
+      "regle": "Les auxiliaires aspectuels — Futur affirmatif",
+      "description": "Le futur affirmatif est marqué par 'bɛna' (contraction de bɛ + na).",
+      "marqueur": "bɛna",
+      "exemples": [
+        {
+          "francais": "Je vais aller demain",
+          "dioula": "Ne bɛna taa sini",
+          "glose": "Je [bɛna] aller demain"
+        },
+        {
+          "francais": "Il va acheter une voiture",
+          "dioula": "A bɛna mobili san",
+          "glose": "Il [bɛna] voiture acheter"
+        }
+      ]
+    },
+    {
+      "id": "G006",
+      "regle": "Les postpositions (pas de prépositions)",
+      "description": "Comme toutes les langues SOV, le Dioula utilise des postpositions (après le nom), non des prépositions (avant le nom).",
+      "postpositions_communes": [
+        { "dioula": "la/na", "sens": "à, dans, en (lieu)", "exemple": "sugu la = au marché" },
+        { "dioula": "fɛ", "sens": "avec, chez, auprès de", "exemple": "ne fɛ = chez moi / avec moi" },
+        { "dioula": "kɔ", "sens": "derrière, après", "exemple": "so kɔ = derrière la maison" },
+        { "dioula": "ɲɛ", "sens": "devant", "exemple": "so ɲɛ = devant la maison" },
+        { "dioula": "kan", "sens": "sur", "exemple": "tɔ kan = sur la table" },
+        { "dioula": "bolo", "sens": "à la main de, possession", "exemple": "wari bolo = avoir de l'argent" }
+      ]
+    },
+    {
+      "id": "G007",
+      "regle": "Le genre — Pas de genre grammatical",
+      "description": "Le Dioula n'a PAS de genre grammatical (pas de masculin/féminin comme en français). Le genre se précise avec des suffixes.",
+      "suffixes_genre": [
+        { "suffixe": "-ce ou -ke", "sens": "masculin", "exemple": "denmisɛnce = garçon (jeune homme)" },
+        { "suffixe": "-muso", "sens": "féminin", "exemple": "denmisɛnmuso = fille (jeune femme)" }
+      ],
+      "exemples": [
+        { "francais": "un chat mâle", "dioula": "jakuma-ke" },
+        { "francais": "une chatte", "dioula": "jakuma-muso" }
+      ]
+    },
+    {
+      "id": "G008",
+      "regle": "Le pluriel",
+      "description": "Le pluriel se forme en ajoutant le suffixe '-w' au nom.",
+      "exemples": [
+        { "singulier_dioula": "mɔgɔ (personne)", "pluriel_dioula": "mɔgɔw (personnes)" },
+        { "singulier_dioula": "so (maison)", "pluriel_dioula": "sow (maisons)" },
+        { "singulier_dioula": "den (enfant)", "pluriel_dioula": "denw (enfants)" },
+        { "singulier_dioula": "jiri (arbre)", "pluriel_dioula": "jiriw (arbres)" }
+      ]
+    },
+    {
+      "id": "G009",
+      "regle": "La copule 'ye' — Être (identification)",
+      "description": "Pour dire 'X est Y' (identification, définition), on utilise 'ye' après X et avant Y.",
+      "structure": "X ye Y ye",
+      "exemples": [
+        {
+          "francais": "Je suis un étudiant",
+          "dioula": "Ne ye kalandenw ye",
+          "glose": "Je [ye] étudiant [ye]"
+        },
+        {
+          "francais": "Abidjan est une grande ville",
+          "dioula": "Abidjan ye dugu ba ye",
+          "glose": "Abidjan [ye] ville grande [ye]"
+        },
+        {
+          "francais": "Il n'est pas un commerçant",
+          "dioula": "A tɛ jula ye",
+          "note": "Négatif : tɛ remplace 'ye ... ye'"
+        }
+      ]
+    },
+    {
+      "id": "G010",
+      "regle": "Les questions — Structure interrogative",
+      "description": "Les questions se forment avec des particules interrogatives. 'wa' en fin de phrase pour oui/non. Mots interrogatifs en début ou fin.",
+      "mots_interrogatifs": [
+        { "dioula": "mun", "sens": "quoi / que", "exemple": "I bɛ mun kɛ ? = Que fais-tu ?" },
+        { "dioula": "jɔn", "sens": "qui", "exemple": "Jɔn bɛ yan ? = Qui est là ?" },
+        { "dioula": "min", "sens": "lequel / qui (relatif)", "exemple": "" },
+        { "dioula": "di", "sens": "quel (dans les questions de type 'quel est')", "exemple": "I tɔgɔ di ? = Quel est ton nom ?" },
+        { "dioula": "wa", "sens": "oui/non (en fin de phrase)", "exemple": "I ka kɛnɛ wa ? = Est-ce que tu vas bien ?" },
+        { "dioula": "cogodɔ", "sens": "comment", "exemple": "I ka cogodɔ ? = Comment vas-tu ?" },
+        { "dioula": "yɔrɔ di", "sens": "où", "exemple": "Sugu bɛ yɔrɔ di ? = Où est le marché ?" },
+        { "dioula": "waati di", "sens": "quand", "exemple": "I bɛna na waati di ? = Quand vas-tu venir ?" }
+      ]
+    },
+    {
+      "id": "G011",
+      "regle": "Les pronoms personnels",
+      "description": "Le Dioula n'a pas de distinction de genre dans les pronoms (il/elle = 'a')",
+      "pronoms": [
+        { "francais": "je / me / moi", "dioula": "ne / n" },
+        { "francais": "tu / te / toi", "dioula": "i" },
+        { "francais": "il / elle / le / la / lui", "dioula": "a" },
+        { "francais": "nous", "dioula": "an" },
+        { "francais": "vous", "dioula": "aw" },
+        { "francais": "ils / elles / les / leur", "dioula": "u" }
+      ],
+      "note": "Pas de distinction il/elle — 'a' désigne toute personne singulière non-locutrice"
+    },
+    {
+      "id": "G012",
+      "regle": "La possession",
+      "description": "La possession se marque avec 'ka' entre le possesseur et l'objet possédé.",
+      "structure": "Possesseur + ka + Objet",
+      "exemples": [
+        { "francais": "ma maison", "dioula": "ne ka so" },
+        { "francais": "ton père", "dioula": "i ka fa" },
+        { "francais": "sa mère", "dioula": "a ka ba" },
+        { "francais": "notre école", "dioula": "an ka kalanso" },
+        { "francais": "leur voiture", "dioula": "u ka mobili" }
+      ]
+    }
+  ],
+
+  "vocabulaire": {
+    "salutations": [
+      { "francais": "Bonjour (matin)", "dioula": "I ni sogoma", "phonetique": "i ni so-go-ma", "reponse": "Nba / Nse" },
+      { "francais": "Bonjour (après-midi)", "dioula": "I ni wula", "phonetique": "i ni wou-la", "reponse": "Nba" },
+      { "francais": "Bonsoir", "dioula": "I ni su", "phonetique": "i ni sou", "reponse": "Nba" },
+      { "francais": "Comment vas-tu ?", "dioula": "I ka kɛnɛ wa ?", "note": "Littéralement : tu es en bonne santé ?" },
+      { "francais": "Je vais bien", "dioula": "N ka kɛnɛ", "note": "Réponse standard" },
+      { "francais": "Et toi ?", "dioula": "I fɛ ?", "note": "Après avoir répondu à la question" },
+      { "francais": "Au revoir", "dioula": "Kana", "a_verifier": true },
+      { "francais": "À bientôt", "dioula": "Tuma dɔ", "phonetique": "tou-ma dô" },
+      { "francais": "Bienvenue", "dioula": "Aw na ce", "note": "Pour accueillir" },
+      { "francais": "Merci", "dioula": "I ni baaraka", "phonetique": "i ni ba-ra-ka" },
+      { "francais": "Merci beaucoup", "dioula": "I ni baaraka kosɛbɛ", "note": "kosɛbɛ = beaucoup" },
+      { "francais": "S'il te plaît", "dioula": "Aw yé dɛmɛ ne ma", "a_verifier": true },
+      { "francais": "Pardon / Excuse-moi", "dioula": "Hakili to", "phonetique": "ha-ki-li to" },
+      { "francais": "Oui", "dioula": "Ɔwɔ", "phonetique": "o-wo" },
+      { "francais": "Non", "dioula": "Ayi", "phonetique": "a-yi" },
+      { "francais": "D'accord", "dioula": "A ka ɲɛ", "note": "Littéralement : c'est bien" }
+    ],
+
+    "presentation": [
+      { "francais": "Je m'appelle...", "dioula": "Ne tɔgɔ..." },
+      { "francais": "Quel est ton nom ?", "dioula": "I tɔgɔ di ?" },
+      { "francais": "D'où viens-tu ?", "dioula": "I bɛ bɔ yɔrɔ di ?" },
+      { "francais": "Je viens d'Abidjan", "dioula": "Ne bɛ bɔ Abidjan" },
+      { "francais": "Quel âge as-tu ?", "dioula": "I saan joli lo ?", "a_verifier": true },
+      { "francais": "J'ai 25 ans", "dioula": "Ne saan tan ni duuru lo" }
+    ],
+
+    "chiffres": [
+      { "francais": "0", "dioula": "zéro", "note": "Emprunt français" },
+      { "francais": "1", "dioula": "kelen" },
+      { "francais": "2", "dioula": "fila" },
+      { "francais": "3", "dioula": "saba" },
+      { "francais": "4", "dioula": "naani" },
+      { "francais": "5", "dioula": "duuru" },
+      { "francais": "6", "dioula": "wɔɔrɔ" },
+      { "francais": "7", "dioula": "wolonwula" },
+      { "francais": "8", "dioula": "segin" },
+      { "francais": "9", "dioula": "kɔnɔntɔn" },
+      { "francais": "10", "dioula": "tan" },
+      { "francais": "11", "dioula": "tan ni kelen" },
+      { "francais": "12", "dioula": "tan ni fila" },
+      { "francais": "20", "dioula": "muga" },
+      { "francais": "21", "dioula": "muga ni kelen" },
+      { "francais": "30", "dioula": "bi saba" },
+      { "francais": "40", "dioula": "bi naani" },
+      { "francais": "50", "dioula": "bi duuru" },
+      { "francais": "100", "dioula": "kɛmɛ" },
+      { "francais": "1000", "dioula": "waa kelen" }
+    ],
+
+    "famille": [
+      { "francais": "père", "dioula": "fa", "exemple": "ne ka fa = mon père" },
+      { "francais": "mère", "dioula": "ba", "exemple": "ne ka ba = ma mère" },
+      { "francais": "enfant", "dioula": "den", "pluriel": "denw" },
+      { "francais": "fils", "dioula": "den-ce" },
+      { "francais": "fille", "dioula": "den-muso" },
+      { "francais": "frère", "dioula": "kɔ (aîné) / dɔgɔ (cadet)", "note": "Le dioula distingue frère aîné et cadet" },
+      { "francais": "sœur", "dioula": "kɔ-muso (aînée) / dɔgɔ-muso (cadette)" },
+      { "francais": "mari", "dioula": "cɛ", "note": "Aussi : homme" },
+      { "francais": "femme / épouse", "dioula": "muso" },
+      { "francais": "grand-père", "dioula": "kɔrɔ-ba" },
+      { "francais": "grand-mère", "dioula": "mamuso" },
+      { "francais": "bébé", "dioula": "denmisɛn fitinin" },
+      { "francais": "famille", "dioula": "somɔgɔw" }
+    ],
+
+    "corps_humain": [
+      { "francais": "tête", "dioula": "kun" },
+      { "francais": "yeux", "dioula": "yɛ" },
+      { "francais": "oreille", "dioula": "tulo" },
+      { "francais": "nez", "dioula": "fili" },
+      { "francais": "bouche", "dioula": "da" },
+      { "francais": "main", "dioula": "bolo" },
+      { "francais": "pied", "dioula": "sɛ" },
+      { "francais": "dos", "dioula": "kɔ" },
+      { "francais": "ventre", "dioula": "kɔ nɔ", "a_verifier": true },
+      { "francais": "cœur", "dioula": "sɔn" },
+      { "francais": "sang", "dioula": "joli" }
+    ],
+
+    "nourriture_marche": [
+      { "francais": "riz", "dioula": "malo" },
+      { "francais": "eau", "dioula": "ji" },
+      { "francais": "lait", "dioula": "nɔnɔ" },
+      { "francais": "viande", "dioula": "sogo" },
+      { "francais": "poisson", "dioula": "jɛgɛ" },
+      { "francais": "pain", "dioula": "buru" },
+      { "francais": "huile", "dioula": "tulu" },
+      { "francais": "sel", "dioula": "kɔgɔ" },
+      { "francais": "sucre", "dioula": "zukari", "note": "Emprunt" },
+      { "francais": "légume", "dioula": "furu" },
+      { "francais": "fruit", "dioula": "jiri furu" },
+      { "francais": "manger", "dioula": "dumu" },
+      { "francais": "boire", "dioula": "min" },
+      { "francais": "marché", "dioula": "sugu" },
+      { "francais": "argent", "dioula": "wari" },
+      { "francais": "acheter", "dioula": "san" },
+      { "francais": "vendre", "dioula": "feere" },
+      { "francais": "combien ça coûte ?", "dioula": "A joli ye joli ye ?", "a_verifier": true },
+      { "francais": "c'est cher", "dioula": "A gɛlɛn" },
+      { "francais": "c'est bon marché", "dioula": "A nɔgɔ" }
+    ],
+
+    "temps_jours": [
+      { "francais": "aujourd'hui", "dioula": "bi" },
+      { "francais": "demain", "dioula": "sini" },
+      { "francais": "hier", "dioula": "kunu" },
+      { "francais": "matin", "dioula": "sogoma" },
+      { "francais": "après-midi", "dioula": "wula" },
+      { "francais": "soir / nuit", "dioula": "su" },
+      { "francais": "maintenant", "dioula": "sisan" },
+      { "francais": "bientôt", "dioula": "joona" },
+      { "francais": "lundi", "dioula": "Alata", "a_verifier": true },
+      { "francais": "mardi", "dioula": "Tarata" },
+      { "francais": "mercredi", "dioula": "Araba" },
+      { "francais": "jeudi", "dioula": "Alamisa" },
+      { "francais": "vendredi", "dioula": "Arjuma" },
+      { "francais": "samedi", "dioula": "Sibiri" },
+      { "francais": "dimanche", "dioula": "Kari" },
+      { "francais": "semaine", "dioula": "dɔgɔ kelen" },
+      { "francais": "mois", "dioula": "kalo" },
+      { "francais": "année", "dioula": "saan" }
+    ],
+
+    "couleurs": [
+      { "francais": "blanc", "dioula": "jɛ" },
+      { "francais": "noir", "dioula": "fin" },
+      { "francais": "rouge", "dioula": "jɛ-farin", "note": "Aussi : farin" },
+      { "francais": "vert", "dioula": "gwɛ", "a_verifier": true },
+      { "francais": "bleu", "dioula": "bleu", "note": "Souvent emprunt français" },
+      { "francais": "jaune", "dioula": "nɛrɛmukuman", "note": "Aussi : joni (emprunt du français 'jaune')" }
+    ],
+
+    "verbes_courants": [
+      { "francais": "aller", "dioula": "taa", "exemple": "Ne bɛ taa = Je vais" },
+      { "francais": "venir", "dioula": "na", "exemple": "A bɛ na = Il vient" },
+      { "francais": "faire", "dioula": "kɛ", "exemple": "Ne bɛ baara kɛ = Je fais du travail" },
+      { "francais": "dire / parler", "dioula": "kumana / fɔ", "note": "kumana = parler, fɔ = dire" },
+      { "francais": "voir", "dioula": "ye", "exemple": "Ne ye a ye = Je l'ai vu" },
+      { "francais": "entendre", "dioula": "mɛn" },
+      { "francais": "savoir / connaître", "dioula": "don", "exemple": "Ne tɛ a don = Je ne sais pas" },
+      { "francais": "vouloir", "dioula": "sɔn / fɛ", "note": "Ne fɛ = Je veux" },
+      { "francais": "pouvoir", "dioula": "se", "exemple": "Ne tɛ se = Je ne peux pas" },
+      { "francais": "donner", "dioula": "di", "exemple": "A ye a di ne ma = Il me l'a donné" },
+      { "francais": "prendre", "dioula": "ta" },
+      { "francais": "chercher", "dioula": "ɲini" },
+      { "francais": "trouver", "dioula": "sɔrɔ" },
+      { "francais": "partir", "dioula": "taa" },
+      { "francais": "rester", "dioula": "sigi" },
+      { "francais": "dormir", "dioula": "su" },
+      { "francais": "se lever", "dioula": "wuli" },
+      { "francais": "travailler", "dioula": "baarakɛ" },
+      { "francais": "étudier", "dioula": "kalan" },
+      { "francais": "appeler", "dioula": "wele" },
+      { "francais": "aimer / vouloir bien", "dioula": "diya ne ye", "note": "Littéralement : me plaire à moi" },
+      { "francais": "aider", "dioula": "dɛmɛ" },
+      { "francais": "retourner", "dioula": "segin" },
+      { "francais": "attendre", "dioula": "makɔnɔ" }
+    ],
+
+    "lieux_ville": [
+      { "francais": "maison", "dioula": "so" },
+      { "francais": "école", "dioula": "kalanso" },
+      { "francais": "hôpital", "dioula": "bɔlɔso", "a_verifier": true },
+      { "francais": "mosquée", "dioula": "misiri" },
+      { "francais": "église", "dioula": "Kristiso" },
+      { "francais": "route / chemin", "dioula": "sira" },
+      { "francais": "ville", "dioula": "dugu" },
+      { "francais": "village", "dioula": "dugu finin" },
+      { "francais": "pays", "dioula": "jamana" },
+      { "francais": "Côte d'Ivoire", "dioula": "Côte d'Ivoire / Ibwari jamana" }
+    ],
+
+    "adjectifs_courants": [
+      { "francais": "grand / gros", "dioula": "ba / gɛlɛn", "note": "ba = grand (en taille), gɛlɛn = dur/difficile" },
+      { "francais": "petit", "dioula": "fitinin" },
+      { "francais": "bon / bien", "dioula": "ɲɛ / ka ɲɛ" },
+      { "francais": "mauvais", "dioula": "nɔgɔya" },
+      { "francais": "beau / belle", "dioula": "ka ɲɛ" },
+      { "francais": "nouveau", "dioula": "kura" },
+      { "francais": "vieux / vieille", "dioula": "kɔrɔ" },
+      { "francais": "beaucoup", "dioula": "kosɛbɛ" },
+      { "francais": "peu", "dioula": "dɔ dɔ" },
+      { "francais": "seul", "dioula": "dɔrɔn" },
+      { "francais": "tous / tout", "dioula": "bɛɛ" },
+      { "francais": "facile", "dioula": "nɔgɔ" },
+      { "francais": "difficile", "dioula": "gɛlɛn" },
+      { "francais": "chaud", "dioula": "kɔɔ" },
+      { "francais": "froid", "dioula": "jari" }
+    ]
+  },
+
+  "paires_entrainement": [
+    {
+      "id": "T001",
+      "instruction": "Traduis en dioula : Bonjour, comment vas-tu ?",
+      "input": "",
+      "output": "I ni sogoma, i ka kɛnɛ wa ?"
+    },
+    {
+      "id": "T002",
+      "instruction": "Traduis en dioula : Je vais bien, merci.",
+      "input": "",
+      "output": "N ka kɛnɛ, i ni baaraka."
+    },
+    {
+      "id": "T003",
+      "instruction": "Traduis en dioula : Quel est ton nom ?",
+      "input": "",
+      "output": "I tɔgɔ di ?"
+    },
+    {
+      "id": "T004",
+      "instruction": "Traduis en dioula : Je m'appelle Koné.",
+      "input": "",
+      "output": "Ne tɔgɔ Koné."
+    },
+    {
+      "id": "T005",
+      "instruction": "Traduis en dioula : Je vais au marché.",
+      "input": "",
+      "output": "Ne bɛ taa sugu la."
+    },
+    {
+      "id": "T006",
+      "instruction": "Traduis en dioula : Il ne mange pas.",
+      "input": "",
+      "output": "A tɛ dumu."
+    },
+    {
+      "id": "T007",
+      "instruction": "Traduis en dioula : Nous allons à l'école demain.",
+      "input": "",
+      "output": "An bɛna taa kalanso sini."
+    },
+    {
+      "id": "T008",
+      "instruction": "Traduis en dioula : Elle a acheté du riz.",
+      "input": "",
+      "output": "A ye malo san."
+    },
+    {
+      "id": "T009",
+      "instruction": "Traduis en dioula : Mon père est allé à Abidjan.",
+      "input": "",
+      "output": "Ne ka fa taara Abidjan."
+    },
+    {
+      "id": "T010",
+      "instruction": "Traduis en dioula : Je ne sais pas.",
+      "input": "",
+      "output": "Ne tɛ a don."
+    },
+    {
+      "id": "T011",
+      "instruction": "Traduis en dioula : Merci beaucoup !",
+      "input": "",
+      "output": "I ni baaraka kosɛbɛ !"
+    },
+    {
+      "id": "T012",
+      "instruction": "Traduis en dioula : Où est le marché ?",
+      "input": "",
+      "output": "Sugu bɛ yɔrɔ di ?"
+    },
+    {
+      "id": "T013",
+      "instruction": "Traduis en dioula : C'est combien ?",
+      "input": "",
+      "output": "A joli ye joli ye ?",
+      "note": "À vérifier avec locuteur natif"
+    },
+    {
+      "id": "T014",
+      "instruction": "Traduis en dioula : Je veux de l'eau.",
+      "input": "",
+      "output": "Ne fɛ ji."
+    },
+    {
+      "id": "T015",
+      "instruction": "Traduis en dioula : Il travaille beaucoup.",
+      "input": "",
+      "output": "A bɛ baara kɛ kosɛbɛ."
+    },
+    {
+      "id": "T016",
+      "instruction": "Traduis en dioula : Les enfants jouent.",
+      "input": "",
+      "output": "Denw bɛ laɲini.",
+      "a_verifier": true
+    },
+    {
+      "id": "T017",
+      "instruction": "Traduis en dioula : Ma mère cuisine.",
+      "input": "",
+      "output": "Ne ka ba bɛ na tobi."
+    },
+    {
+      "id": "T018",
+      "instruction": "Traduis en dioula : Nous sommes ivoiriens.",
+      "input": "",
+      "output": "An ye Côte d'Ivoire mɔgɔw ye."
+    },
+    {
+      "id": "T019",
+      "instruction": "Traduis en dioula : Je ne parle pas bien le dioula.",
+      "input": "",
+      "output": "Ne tɛ julakan kumana ɲɛ."
+    },
+    {
+      "id": "T020",
+      "instruction": "Traduis en dioula : Il est parti hier.",
+      "input": "",
+      "output": "A taara kunu."
+    },
+    {
+      "id": "T021",
+      "instruction": "Traduis en dioula : Donne-moi du riz.",
+      "input": "",
+      "output": "Malo di ne ma."
+    },
+    {
+      "id": "T022",
+      "instruction": "Traduis en dioula : La route est longue.",
+      "input": "",
+      "output": "Sira ba.",
+      "a_verifier": true
+    },
+    {
+      "id": "T023",
+      "instruction": "Traduis en dioula : J'ai faim.",
+      "input": "",
+      "output": "Kɔngɔ bɛ ne la.",
+      "note": "Littéralement : la faim est sur moi"
+    },
+    {
+      "id": "T024",
+      "instruction": "Traduis en dioula : J'ai soif.",
+      "input": "",
+      "output": "Minɛ bɛ ne la.",
+      "a_verifier": true
+    },
+    {
+      "id": "T025",
+      "instruction": "Traduis en dioula : C'est bien !",
+      "input": "",
+      "output": "A ka ɲɛ !"
+    },
+    {
+      "id": "T026",
+      "instruction": "Traduis en dioula : Ce n'est pas bien.",
+      "input": "",
+      "output": "A tɛ ɲɛ."
+    },
+    {
+      "id": "T027",
+      "instruction": "Explique en français la règle SOV du dioula.",
+      "input": "",
+      "output": "En dioula, l'ordre des mots est Sujet-Objet-Verbe (SOV), contrairement au français qui est Sujet-Verbe-Objet (SVO). Par exemple, 'Je mange du riz' se dit 'Ne bɛ malo dumu' — littéralement 'Je [présent] riz manger'."
+    },
+    {
+      "id": "T028",
+      "instruction": "Traduis en dioula : Ma maison est grande.",
+      "input": "",
+      "output": "Ne ka so ba."
+    },
+    {
+      "id": "T029",
+      "instruction": "Traduis en dioula : Ils sont venus de Bouaké.",
+      "input": "",
+      "output": "U bɛ bɔ Bouaké."
+    },
+    {
+      "id": "T030",
+      "instruction": "Traduis en dioula : Bonsoir, comment s'est passée ta journée ?",
+      "input": "",
+      "output": "I ni su. I ka tile tɛmɛna cogo di ?",
+      "a_verifier": true
+    },
+    {
+      "id": "T031",
+      "instruction": "Traduis en dioula : Je cherche un taxi.",
+      "input": "",
+      "output": "Ne bɛ takisi ɲini."
+    },
+    {
+      "id": "T032",
+      "instruction": "Traduis en dioula : L'eau est froide.",
+      "input": "",
+      "output": "Ji jari."
+    },
+    {
+      "id": "T033",
+      "instruction": "Traduis en dioula : Mon frère aîné s'appelle Dramane.",
+      "input": "",
+      "output": "Ne ka kɔ tɔgɔ Dramane."
+    },
+    {
+      "id": "T034",
+      "instruction": "Traduis en dioula : Nous avons trois enfants.",
+      "input": "",
+      "output": "Denw saba bɛ an fɛ."
+    },
+    {
+      "id": "T035",
+      "instruction": "Traduis en dioula : Je ne peux pas venir aujourd'hui.",
+      "input": "",
+      "output": "Ne tɛ se ka na bi."
+    },
+    {
+      "id": "T036",
+      "instruction": "Traduis en dioula : Aide-moi s'il te plaît.",
+      "input": "",
+      "output": "Ne dɛmɛ."
+    },
+    {
+      "id": "T037",
+      "instruction": "Traduis en dioula : Le vendredi est un jour sacré.",
+      "input": "",
+      "output": "Arjuma ye tile dɔ ye.",
+      "a_verifier": true
+    },
+    {
+      "id": "T038",
+      "instruction": "Traduis en dioula : J'habite à Abidjan depuis cinq ans.",
+      "input": "",
+      "output": "Ne bɛ sigi Abidjan saan duuru.",
+      "a_verifier": true
+    },
+    {
+      "id": "T039",
+      "instruction": "Comment dit-on 'merci' en dioula ?",
+      "input": "",
+      "output": "On dit 'I ni baaraka' pour remercier quelqu'un en dioula. Pour insister : 'I ni baaraka kosɛbɛ' (merci beaucoup)."
+    },
+    {
+      "id": "T040",
+      "instruction": "Traduis en dioula : Il n'y a pas de problème.",
+      "input": "",
+      "output": "Gɛlɛya si tɛ.",
+      "note": "Littéralement : il n'y a aucune difficulté"
+    },
+    {
+      "id": "T041",
+      "instruction": "Traduis en français : Ne bɛ taa sugu la.",
+      "input": "",
+      "output": "Je vais au marché."
+    },
+    {
+      "id": "T042",
+      "instruction": "Traduis en français : A ye malo san.",
+      "input": "",
+      "output": "Il/Elle a acheté du riz."
+    },
+    {
+      "id": "T043",
+      "instruction": "Traduis en français : An tɛ julakan don.",
+      "input": "",
+      "output": "Nous ne savons pas le dioula. / Nous ne connaissons pas le dioula."
+    },
+    {
+      "id": "T044",
+      "instruction": "Traduis en français : I ni baaraka kosɛbɛ.",
+      "input": "",
+      "output": "Merci beaucoup."
+    },
+    {
+      "id": "T045",
+      "instruction": "Traduis en français : Denw bɛ kalanso la.",
+      "input": "",
+      "output": "Les enfants sont à l'école."
+    },
+    {
+      "id": "T046",
+      "instruction": "Quelle est la différence entre 'bɛ' et 'tɛ' en dioula ?",
+      "input": "",
+      "output": "'Bɛ' est l'auxiliaire du présent affirmatif en dioula. Il exprime une action en cours ou habituelle. 'Tɛ' est son équivalent négatif. Exemple : 'Ne bɛ dumu' (je mange) et 'Ne tɛ dumu' (je ne mange pas)."
+    },
+    {
+      "id": "T047",
+      "instruction": "Comment forme-t-on le pluriel en dioula ?",
+      "input": "",
+      "output": "En dioula, le pluriel se forme en ajoutant le suffixe '-w' à la fin du nom. Par exemple : 'mɔgɔ' (personne) devient 'mɔgɔw' (personnes), 'so' (maison) devient 'sow' (maisons), 'den' (enfant) devient 'denw' (enfants)."
+    },
+    {
+      "id": "T048",
+      "instruction": "Traduis en dioula : Je vais bien, Dieu merci.",
+      "input": "",
+      "output": "N ka kɛnɛ, Ala ka baaraka.",
+      "note": "Ala = Dieu (terme islamique très utilisé en Dioula)"
+    },
+    {
+      "id": "T049",
+      "instruction": "Comment dit-on les jours de la semaine en dioula ?",
+      "input": "",
+      "output": "Les jours de la semaine en dioula sont : Alata (lundi), Tarata (mardi), Araba (mercredi), Alamisa (jeudi), Arjuma (vendredi — jour sacré), Sibiri (samedi), Kari (dimanche). Ces noms ont des origines arabes, reflétant l'influence islamique."
+    },
+    {
+      "id": "T050",
+      "instruction": "Traduis en dioula : La Côte d'Ivoire est mon pays.",
+      "input": "",
+      "output": "Côte d'Ivoire ye ne ka jamana ye."
+    },
+    {
+      "id": "T051",
+      "instruction": "Traduis en dioula : Je parle un peu le dioula.",
+      "input": "",
+      "output": "Ne bɛ julakan kumana dɔ dɔ."
+    },
+    {
+      "id": "T052",
+      "instruction": "Traduis en dioula : Attends-moi ici.",
+      "input": "",
+      "output": "Ne makɔnɔ yan."
+    },
+    {
+      "id": "T053",
+      "instruction": "Traduis en dioula : Je suis fatigué.",
+      "input": "",
+      "output": "Gɛlɛya bɛ ne la.",
+      "a_verifier": true
+    },
+    {
+      "id": "T054",
+      "instruction": "Traduis en dioula : Il fait chaud aujourd'hui.",
+      "input": "",
+      "output": "Kɔɔ bɛ bi.",
+      "note": "Littéralement : la chaleur est aujourd'hui"
+    },
+    {
+      "id": "T055",
+      "instruction": "Traduis en dioula : Prends ça.",
+      "input": "",
+      "output": "Nin ta."
+    },
+    {
+      "id": "T056",
+      "instruction": "Traduis en dioula : Je reviendrai demain matin.",
+      "input": "",
+      "output": "Ne bɛna segin sini sogoma."
+    },
+    {
+      "id": "T057",
+      "instruction": "Traduis en dioula : Nous mangeons ensemble.",
+      "input": "",
+      "output": "An bɛ dumu ɲɔgɔn fɛ."
+    },
+    {
+      "id": "T058",
+      "instruction": "Traduis en dioula : Son nom est Oumar.",
+      "input": "",
+      "output": "A tɔgɔ Oumar."
+    },
+    {
+      "id": "T059",
+      "instruction": "Traduis en dioula : Combien coûte le riz ?",
+      "input": "",
+      "output": "Malo dɔn joli ?",
+      "a_verifier": true
+    },
+    {
+      "id": "T060",
+      "instruction": "Traduis en dioula : Je travaille à Abidjan.",
+      "input": "",
+      "output": "Ne bɛ baara kɛ Abidjan."
+    },
+    {
+      "id": "T061",
+      "instruction": "Traduis en français : A tɔgɔ Fatoumata.",
+      "input": "",
+      "output": "Son nom est Fatoumata. / Elle s'appelle Fatoumata."
+    },
+    {
+      "id": "T062",
+      "instruction": "Traduis en français : Ne ka fa ye karamɔgɔ ye.",
+      "input": "",
+      "output": "Mon père est un enseignant."
+    },
+    {
+      "id": "T063",
+      "instruction": "Traduis en français : An bɛna taa sini.",
+      "input": "",
+      "output": "Nous irons demain."
+    },
+    {
+      "id": "T064",
+      "instruction": "Traduis en français : Wari bɛ a fɛ.",
+      "input": "",
+      "output": "Il/Elle a de l'argent. (Littéralement : l'argent est avec lui/elle.)"
+    },
+    {
+      "id": "T065",
+      "instruction": "Comment salue-t-on le matin en dioula ?",
+      "input": "",
+      "output": "Le matin, on dit 'I ni sogoma' (Bonjour). La réponse est 'Nba' ou 'Nse'. Si on veut demander comment quelqu'un va, on ajoute 'i ka kɛnɛ wa ?' (est-ce que tu vas bien ?)."
+    },
+    {
+      "id": "T066",
+      "instruction": "Traduis en dioula : Le dioula est une belle langue.",
+      "input": "",
+      "output": "Julakan ka ɲɛ kosɛbɛ."
+    },
+    {
+      "id": "T067",
+      "instruction": "Traduis en dioula : Je comprends un peu.",
+      "input": "",
+      "output": "Ne bɛ a faamu dɔ dɔ.",
+      "a_verifier": true
+    },
+    {
+      "id": "T068",
+      "instruction": "Traduis en dioula : Répète s'il te plaît.",
+      "input": "",
+      "output": "A fɔ tugu.",
+      "note": "Littéralement : dis-le encore"
+    },
+    {
+      "id": "T069",
+      "instruction": "Traduis en dioula : Je viens d'Abidjan.",
+      "input": "",
+      "output": "Ne bɛ bɔ Abidjan."
+    },
+    {
+      "id": "T070",
+      "instruction": "Traduis en dioula : Il y a beaucoup de monde au marché.",
+      "input": "",
+      "output": "Mɔgɔw ca sugu la."
+    },
+    {
+      "id": "T071",
+      "instruction": "Explique la possession en dioula.",
+      "input": "",
+      "output": "En dioula, la possession se marque avec la particule 'ka' entre le possesseur et la chose possédée. Structure : Possesseur + ka + Objet. Exemples : 'ne ka so' (ma maison), 'i ka fa' (ton père), 'a ka mobili' (sa voiture), 'an ka kalanso' (notre école)."
+    },
+    {
+      "id": "T072",
+      "instruction": "Traduis en dioula : Il fait du commerce.",
+      "input": "",
+      "output": "A bɛ jula kɛ."
+    },
+    {
+      "id": "T073",
+      "instruction": "Traduis en dioula : La nuit est tombée.",
+      "input": "",
+      "output": "Su ye na.",
+      "a_verifier": true
+    },
+    {
+      "id": "T074",
+      "instruction": "Traduis en dioula : Dieu est grand.",
+      "input": "",
+      "output": "Ala ka bon.",
+      "note": "Expression très commune en milieu musulman ivoirien"
+    },
+    {
+      "id": "T075",
+      "instruction": "Traduis en dioula : Je t'aime.",
+      "input": "",
+      "output": "Ne kanu i.",
+      "a_verifier": true
+    },
+    {
+      "id": "T076",
+      "instruction": "Traduis en dioula : L'école est fermée aujourd'hui.",
+      "input": "",
+      "output": "Kalanso datugu bi.",
+      "a_verifier": true
+    },
+    {
+      "id": "T077",
+      "instruction": "Traduis en dioula : Je veux apprendre le dioula.",
+      "input": "",
+      "output": "Ne fɛ ka julakan kalan."
+    },
+    {
+      "id": "T078",
+      "instruction": "Traduis en dioula : Mon ami parle dioula très bien.",
+      "input": "",
+      "output": "Ne ka teri bɛ julakan kumana ɲɛ kosɛbɛ."
+    },
+    {
+      "id": "T079",
+      "instruction": "Traduis en dioula : Qu'est-ce que tu fais ?",
+      "input": "",
+      "output": "I bɛ mun kɛ ?"
+    },
+    {
+      "id": "T080",
+      "instruction": "Traduis en dioula : Je suis commerçant.",
+      "input": "",
+      "output": "Ne ye jula ye."
+    },
+    {
+      "id": "T081",
+      "instruction": "Traduis en dioula : Nos enfants vont à l'école.",
+      "input": "",
+      "output": "An ka denw bɛ taa kalanso la."
+    },
+    {
+      "id": "T082",
+      "instruction": "Traduis en français : Ne bɛ julakan kalan.",
+      "input": "",
+      "output": "J'apprends le dioula."
+    },
+    {
+      "id": "T083",
+      "instruction": "Traduis en français : I ka so ye ban ye ?",
+      "input": "",
+      "output": "Ta maison est grande ?",
+      "a_verifier": true
+    },
+    {
+      "id": "T084",
+      "instruction": "Traduis en dioula : Il pleut.",
+      "input": "",
+      "output": "Saan bɛ bɔ.",
+      "note": "Littéralement : la pluie sort"
+    },
+    {
+      "id": "T085",
+      "instruction": "Traduis en dioula : J'ai besoin d'un médecin.",
+      "input": "",
+      "output": "Dotiri ka ɲini bɛ ne fɛ.",
+      "a_verifier": true
+    },
+    {
+      "id": "T086",
+      "instruction": "Traduis en dioula : Où es-tu ?",
+      "input": "",
+      "output": "I bɛ yɔrɔ di ?"
+    },
+    {
+      "id": "T087",
+      "instruction": "Traduis en dioula : Je suis à la maison.",
+      "input": "",
+      "output": "Ne bɛ so."
+    },
+    {
+      "id": "T088",
+      "instruction": "Traduis en dioula : Viens ici !",
+      "input": "",
+      "output": "Na yan !"
+    },
+    {
+      "id": "T089",
+      "instruction": "Traduis en dioula : Ils sont partis.",
+      "input": "",
+      "output": "U taara."
+    },
+    {
+      "id": "T090",
+      "instruction": "Traduis en dioula : Je suis content.",
+      "input": "",
+      "output": "Ne nisɔndiya."
+    },
+    {
+      "id": "T091",
+      "instruction": "Traduis en dioula : Ne cours pas !",
+      "input": "",
+      "output": "Wulila kana kɛ !",
+      "a_verifier": true
+    },
+    {
+      "id": "T092",
+      "instruction": "Traduis en dioula : Quelle heure est-il ?",
+      "input": "",
+      "output": "Waati joli bɛ sisan ?",
+      "a_verifier": true
+    },
+    {
+      "id": "T093",
+      "instruction": "Traduis en dioula : Il est midi.",
+      "input": "",
+      "output": "Tile bɛ tilancɛ.",
+      "a_verifier": true
+    },
+    {
+      "id": "T094",
+      "instruction": "Traduis en dioula : Nous avons mangé ensemble hier soir.",
+      "input": "",
+      "output": "An ye dumu ɲɔgɔn fɛ kunu su."
+    },
+    {
+      "id": "T095",
+      "instruction": "Traduis en dioula : Je n'ai pas d'argent.",
+      "input": "",
+      "output": "Wari tɛ ne fɛ."
+    },
+    {
+      "id": "T096",
+      "instruction": "Traduis en dioula : Le poisson est frais.",
+      "input": "",
+      "output": "Jɛgɛ kura.",
+      "a_verifier": true
+    },
+    {
+      "id": "T097",
+      "instruction": "Traduis en dioula : Félicitations !",
+      "input": "",
+      "output": "I ni barika !",
+      "a_verifier": true
+    },
+    {
+      "id": "T098",
+      "instruction": "Traduis en dioula : Que Dieu te bénisse.",
+      "input": "",
+      "output": "Ala ka i dɛmɛ.",
+      "note": "Expression très courante en Côte d'Ivoire"
+    },
+    {
+      "id": "T099",
+      "instruction": "Comment dit-on les chiffres de 1 à 5 en dioula ?",
+      "input": "",
+      "output": "1 = kelen, 2 = fila, 3 = saba, 4 = naani, 5 = duuru."
+    },
+    {
+      "id": "T100",
+      "instruction": "Traduis en dioula : Je cherche la route pour Yamoussoukro.",
+      "input": "",
+      "output": "Ne bɛ sira ɲini Yamoussoukro ma.",
+      "a_verifier": true
+    },
+    {
+      "id": "T101",
+      "instruction": "Traduis en dioula : Parle lentement s'il te plaît.",
+      "input": "",
+      "output": "Kuma nɔgɔya.",
+      "a_verifier": true
+    },
+    {
+      "id": "T102",
+      "instruction": "Traduis en dioula : Tu as compris ?",
+      "input": "",
+      "output": "I ye a faamu wa ?"
+    },
+    {
+      "id": "T103",
+      "instruction": "Traduis en dioula : Je n'ai pas compris.",
+      "input": "",
+      "output": "Ne ma a faamu."
+    },
+    {
+      "id": "T104",
+      "instruction": "Traduis en dioula : Bonne nuit.",
+      "input": "",
+      "output": "Su ɲɛ."
+    },
+    {
+      "id": "T105",
+      "instruction": "Traduis en dioula : Ma femme est à la maison.",
+      "input": "",
+      "output": "Ne ka muso bɛ so."
+    },
+    {
+      "id": "T106",
+      "instruction": "Traduis en dioula : Il faut travailler.",
+      "input": "",
+      "output": "Baara kɛ ka kan.",
+      "a_verifier": true
+    },
+    {
+      "id": "T107",
+      "instruction": "Traduis en dioula : Donne-lui à manger.",
+      "input": "",
+      "output": "A dumuni di a ma."
+    },
+    {
+      "id": "T108",
+      "instruction": "Traduis en dioula : Je vends du tissu au marché.",
+      "input": "",
+      "output": "Ne bɛ fini feere sugu la."
+    },
+    {
+      "id": "T109",
+      "instruction": "Traduis en dioula : Ils sont revenus du village.",
+      "input": "",
+      "output": "U seginna dugu finin na."
+    },
+    {
+      "id": "T110",
+      "instruction": "Traduis en dioula : Mon ami est malade.",
+      "input": "",
+      "output": "Ne ka teri dimi.",
+      "a_verifier": true
+    },
+    {
+      "id": "T111",
+      "instruction": "Traduis en français : Ne bɛ bɔ Côte d'Ivoire.",
+      "input": "",
+      "output": "Je viens de Côte d'Ivoire."
+    },
+    {
+      "id": "T112",
+      "instruction": "Traduis en français : U bɛ taa Yamoussoukro.",
+      "input": "",
+      "output": "Ils vont à Yamoussoukro."
+    },
+    {
+      "id": "T113",
+      "instruction": "Traduis en français : A ye mobili san kura.",
+      "input": "",
+      "output": "Il/Elle a acheté une nouvelle voiture."
+    },
+    {
+      "id": "T114",
+      "instruction": "Traduis en français : Wari tɛ ne fɛ.",
+      "input": "",
+      "output": "Je n'ai pas d'argent."
+    },
+    {
+      "id": "T115",
+      "instruction": "Traduis en français : Ala ka i dɛmɛ.",
+      "input": "",
+      "output": "Que Dieu t'aide / te bénisse."
+    },
+    {
+      "id": "T116",
+      "instruction": "Traduis en dioula : Je suis enseignant.",
+      "input": "",
+      "output": "Ne ye karamɔgɔ ye."
+    },
+    {
+      "id": "T117",
+      "instruction": "Traduis en dioula : Il est ingénieur.",
+      "input": "",
+      "output": "A ye injɛnɛri ye.",
+      "note": "injɛnɛri = emprunt du français ingénieur"
+    },
+    {
+      "id": "T118",
+      "instruction": "Traduis en dioula : Nous ne sommes pas au marché.",
+      "input": "",
+      "output": "An tɛ sugu la."
+    },
+    {
+      "id": "T119",
+      "instruction": "Traduis en dioula : Cet enfant pleure.",
+      "input": "",
+      "output": "Den nin bɛ ɲɔgɔn.",
+      "a_verifier": true
+    },
+    {
+      "id": "T120",
+      "instruction": "Traduis en dioula : Je suis très heureux de te rencontrer.",
+      "input": "",
+      "output": "Ne nisɔndiya kosɛbɛ i ye."
+    }
+  ]
+}

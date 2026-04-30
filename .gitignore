@@ -1,0 +1,103 @@
+# ============================================================
+# MODELES FINE-TUNED (trop lourds pour GitHub)
+# ============================================================
+dioula_llama_finetuned/
+models/
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+checkpoints/
+runs/
+
+# ============================================================
+# ENVIRONNEMENT PYTHON
+# ============================================================
+env/
+venv/
+.venv/
+ENV/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+pip-log.txt
+
+# ============================================================
+# CACHE HUGGINGFACE & TORCH
+# ============================================================
+.cache/
+~/.cache/huggingface/
+*.cache
+
+# ============================================================
+# FICHIERS SYSTEME MAC
+# ============================================================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+Thumbs.db
+
+# ============================================================
+# FICHIERS SENSIBLES
+# ============================================================
+.env
+secrets.json
+*_secret*
+*_secrets*
+*.pem
+*.key
+*.crt
+api_key*
+credentials*
+
+# ============================================================
+# LOGS & OUTPUTS TEMPORAIRES
+# ============================================================
+*.log
+logs/
+outputs/
+wandb/
+tensorboard/
+mlruns/
+*.out
+
+# ============================================================
+# NOTEBOOKS CHECKPOINTS
+# ============================================================
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# ============================================================
+# DATASETS LOURDS (optionnel — commenter si on veut les versionner)
+# ============================================================
+# Data/*.json
+
+# ============================================================
+# IDE
+# ============================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ============================================================
+# AWS / TERRAFORM
+# ============================================================
+.terraform/
+*.tfstate
+*.tfstate.backup
+terraform.tfvars

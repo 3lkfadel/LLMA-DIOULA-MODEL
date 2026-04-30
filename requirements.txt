@@ -1,0 +1,69 @@
+# ============================================================
+# LLMA DIOULA MODEL — Requirements
+# Compatible : Mac M-series (MPS) + Linux CUDA (AWS GPU)
+# Python >= 3.10
+# ============================================================
+
+# ------------------------------------------------------------
+# INFERENCE LOCALE (test avant fine-tuning)
+# ------------------------------------------------------------
+ollama>=0.3.0
+
+# ------------------------------------------------------------
+# FINE-TUNING — Core
+# ------------------------------------------------------------
+# PyTorch : installer MANUELLEMENT selon la plateforme :
+#   Mac  : pip install torch torchvision torchaudio
+#   CUDA : pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+torch>=2.1.0
+torchvision>=0.16.0
+torchaudio>=2.1.0
+
+# Unsloth — fine-tuning ultra-rapide (Linux GPU uniquement)
+# Sur Mac, commenter cette ligne
+# unsloth[colab-new] @ git+https://github.com/unslothai/unsloth.git
+
+# HuggingFace stack
+transformers>=4.40.0
+datasets>=2.18.0
+tokenizers>=0.19.0
+huggingface_hub>=0.22.0
+
+# PEFT / LoRA
+peft>=0.10.0
+trl>=0.8.0
+accelerate>=0.28.0
+
+# Quantification 4-bit (Linux/CUDA uniquement — commenter sur Mac)
+bitsandbytes>=0.43.0
+
+# ------------------------------------------------------------
+# API FASTAPI (service du modèle)
+# ------------------------------------------------------------
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+python-dotenv>=1.0.0
+pydantic>=2.7.0
+httpx>=0.27.0
+
+# ------------------------------------------------------------
+# DATA & UTILS
+# ------------------------------------------------------------
+numpy>=1.26.0
+pandas>=2.2.0
+scikit-learn>=1.4.0
+tqdm>=4.66.0
+rich>=13.7.0
+
+# ------------------------------------------------------------
+# NOTEBOOKS
+# ------------------------------------------------------------
+jupyter>=1.0.0
+ipykernel>=6.29.0
+matplotlib>=3.8.0
+
+# ------------------------------------------------------------
+# OPTIONNEL — Logging & Monitoring
+# ------------------------------------------------------------
+# wandb>=0.17.0
+# tensorboard>=2.17.0
